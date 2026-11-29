@@ -1,0 +1,102 @@
+body {
+  background: linear-gradient(#0b1d3a, #14532d);
+  min-height: 100vh;
+  margin: 0;
+  padding: 16px;
+  box-sizing: border-box;
+  color: white;
+  font-family: sans-serif;
+  text-align: center;
+}
+h1 {
+  font-family: "Mountains of Christmas", cursive;
+  font-size: 36px;
+  color: #ffd27a;
+}
+#calendario {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+/* El marco de la puerta, con la luz de dentro */
+.puerta {
+  aspect-ratio: 2 / 3;
+  position: relative;
+  padding: 0;
+  border: 3px solid #ffd27a;
+  border-radius: 50% 50% 6px 6px / 25% 25% 6px 6px;
+  background: #ffe9b0;
+  font-size: 28px;
+  perspective: 400px;
+  cursor: pointer;
+}
+/* La hoja de la puerta, que gira al abrirse */
+.hoja {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: inherit;
+  background: #b3202a;
+  color: white;
+  font-family: "Mountains of Christmas", cursive;
+  transform-origin: left;
+  transition: transform 0.8s;
+}
+.puerta:nth-child(3n) .hoja {
+  background: #1f7a45;
+}
+/* Adorno navideño */
+.hoja::before {
+  content: "🎄";
+  position: absolute;
+  top: 12%;
+  font-size: 18px;
+}
+/* Pomo */
+.hoja::after {
+  content: "";
+  position: absolute;
+  right: 10%;
+  top: 62%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ffd27a;
+}
+.puerta.abierta .hoja {
+  transform: rotateY(-105deg);
+}
+
+dialog {
+  width: 85%;
+  max-width: 360px;
+  background: #fff8e7;
+  color: #3b1f10;
+  border: 4px solid #ffd27a;
+  border-radius: 16px;
+  text-align: center;
+}
+#contenido img,
+#contenido video,
+#contenido audio {
+  width: 100%;
+}
+#contenido a {
+  display: block;
+  margin-bottom: 16px;
+}
+#contenido button,
+#cerrar {
+  margin: 6px;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 20px;
+  background: #b3202a;
+  color: white;
+  font-size: 16px;
+}
